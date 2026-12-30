@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2212%22%20fill%3D%22%230d1420%22%2F%3E%3Cpath%20d%3D%22M13%2018h18v5H18v7h11v5H18v7h13v5H13z%22%20fill%3D%22%234fd1c5%22%2F%3E%3Cpath%20d%3D%22M37%2018h14v29H37z%20M42%2023v19h4V23z%22%20fill%3D%22%23e8ecf4%22%20fill-rule%3D%22evenodd%22%2F%3E%3C%2Fsvg%3E">
 <title>Ebuka Philip Oguchi — Assistant Professor, Spelman College</title>
 <meta name="description" content="Academic portfolio of Ebuka Philip Oguchi, Assistant Professor of Computer and Information Sciences at Spelman College. Research in wireless network security, authentication, and trust establishment.">
 <meta name="author" content="Ebuka Philip Oguchi">
@@ -65,9 +66,10 @@
     --panel: #131c2c;
     --panel-hi: #182236;
     --line-actual: #253251;
+    --grid-line: #192538;
     --text: #e8ecf4;
     --text-dim: #91a0bd;
-    --text-faint: #5c6a89;
+    --text-faint: #8a99b3;
     --teal: #4fd1c5;
     --amber: #e8a33d;
     --mono: 'IBM Plex Mono', ui-monospace, monospace;
@@ -80,9 +82,10 @@
     --panel: #fffaf2;
     --panel-hi: #eee3d4;
     --line-actual: #d8c9b6;
+    --grid-line: #ece3d7;
     --text: #29231d;
     --text-dim: #62584e;
-    --text-faint: #8c7e70;
+    --text-faint: #6a5d50;
     --teal: #147b73;
     --amber: #a46116;
   }
@@ -102,8 +105,8 @@
     line-height:1.65;
     font-size:16.5px;
     background-image:
-      linear-gradient(var(--line-actual) 1px, transparent 1px),
-      linear-gradient(90deg, var(--line-actual) 1px, transparent 1px);
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
     background-size: 42px 42px;
     background-attachment: fixed;
     background-position: -1px -1px;
@@ -136,7 +139,7 @@
     width:var(--sidebar-w);
     flex-shrink:0;
     position:sticky; top:0;
-    height:100vh;
+    height:100vh; overflow-y:auto;
     padding:2.4rem 1.6rem;
     border-right:1px solid var(--line-actual);
     display:flex; flex-direction:column;
@@ -183,15 +186,15 @@
     .sidebar{
       position:sticky; top:0; height:auto; width:100%;
       flex-direction:row; align-items:center; justify-content:space-between;
-      padding:1rem 1.2rem; z-index:50;
+      padding:0.85rem 1.2rem; z-index:50; overflow:visible;
     }
     .sidebar nav{
-      position:fixed; inset:0 0 0 auto; top:58px; width:78%; max-width:320px;
-      height:calc(100vh - 58px); background:var(--bg); border-left:1px solid var(--line-actual);
-      padding:1.5rem; margin:0; transform:translateX(100%); transition:transform 0.25s ease;
+      display:none; position:absolute; top:100%; right:0; width:min(100%, 320px);
+      max-height:calc(100dvh - 76px); background:var(--panel); border:1px solid var(--line-actual);
+      padding:1rem; margin:0; box-shadow:0 10px 24px rgba(0,0,0,.3);
       overflow-y:auto;
     }
-    .sidebar nav.open{transform:translateX(0);}
+    .sidebar nav.open{display:flex;}
     .sidebar nav a{padding:0.75rem 0.7rem; min-height:44px;}
     .sidebar .status{display:none;}
     .sidebar .role{display:none;}
@@ -201,16 +204,18 @@
       color:var(--teal); font-family:var(--mono); font-size:1rem; border-radius:4px; cursor:pointer;
     }
     .theme-toggle{width:44px; height:44px;}
-    .main{padding:2rem 1.3rem 5rem;}
+    .main{padding:1.65rem 1.3rem 5rem;}
+    section, footer{scroll-margin-top:90px;}
+    .sidebar .name{font-size:0.90rem;}
   }
 
   /* ---------- hero ---------- */
   .hero{padding-top:1rem; position:relative;}
-  .hero-grid{display:grid; grid-template-columns:1fr 280px; gap:2.4rem; align-items:start; grid-template-areas:"intro photo" "body photo";}
+  .hero-grid{display:grid; grid-template-columns:minmax(0,1fr) 280px; grid-template-rows:auto 1fr; gap:1.2rem 2.4rem; align-items:start; grid-template-areas:"intro photo" "body photo";}
   .hero-intro{grid-area:intro;}
   .hero-body{grid-area:body;}
   .hero-photo{grid-area:photo;}
-  @media (max-width:700px){.hero-grid{grid-template-columns:1fr; gap:1.8rem; grid-template-areas:"intro" "photo" "body";}}
+  @media (max-width:700px){.hero-grid{grid-template-columns:minmax(0,1fr); grid-template-rows:auto; gap:1.2rem; grid-template-areas:"intro" "body" "photo";}}
   .hero h1{font-size:2.05rem; line-height:1.25; margin-bottom:0.5rem;}
   .hero .subtitle{font-family:var(--mono); color:var(--text-dim); font-size:0.95rem; margin-bottom:1.6rem;}
   .hero p{color:var(--text-dim); font-size:1rem; max-width:56ch;}
@@ -218,7 +223,7 @@
   .hero .journey b{color:var(--text); font-weight:600;}
 
   .scan-frame{
-    position:relative; width:280px; height:340px; padding:10px;
+    position:relative; width:min(280px,100%); aspect-ratio:280/340; padding:10px;
   }
   .scan-frame::before, .scan-frame::after,
   .scan-frame .c2, .scan-frame .c3{
@@ -272,8 +277,8 @@
   .links-row a{font-family:var(--mono); font-size:0.82rem; border:1px solid var(--line-actual); padding:0.45rem 0.85rem; border-radius:4px; color:var(--text-dim);}
   .links-row a:hover{border-color:var(--teal); color:var(--teal); text-decoration:none;}
   @media (max-width:700px){
-    .links-row{flex-wrap:nowrap; gap:0.45rem;}
-    .links-row a{font-size:0.72rem; padding:0.42rem 0.5rem; white-space:nowrap;}
+    .links-row{flex-wrap:wrap; gap:0.5rem;}
+    .links-row a{font-size:0.8rem; padding:0.6rem 0.7rem; min-height:44px; display:inline-flex; align-items:center;}
   }
 
   .id-card{
@@ -343,7 +348,7 @@
   .pub-year{font-family:var(--mono); color:var(--text-dim); font-size:0.85rem; padding-top:0.15rem;}
   .pub-title{color:var(--text); font-weight:600; font-size:0.98rem;}
   .pub-venue{color:var(--text-dim); font-size:0.88rem; margin-top:0.15rem;}
-  .pub-links{margin-top:0.5rem; display:flex; gap:1.1rem;}
+  .pub-links{margin-top:0.5rem; display:flex; flex-wrap:wrap; gap:0.5rem 1.1rem;}
   .pub-links a{font-family:var(--mono); font-size:0.78rem;}
 
   /* ---------- projects ---------- */
@@ -354,7 +359,7 @@
   .card .field{font-family:var(--mono); font-size:0.65rem; color:var(--amber); letter-spacing:0.08em; text-transform:uppercase;}
   .card h3{margin-top:0.5rem;}
   .card p{color:var(--text-dim); font-size:0.88rem; margin-top:0.5rem;}
-  .card .links{margin-top:0.9rem; display:flex; gap:1.1rem;}
+  .card .links{margin-top:0.9rem; display:flex; flex-wrap:wrap; gap:0.5rem 1.1rem;}
   .card .links a{font-family:var(--mono); font-size:0.78rem;}
 
   /* ---------- experience ---------- */
@@ -445,7 +450,7 @@
         <button class="theme-toggle" id="themeToggle" aria-label="Switch to light theme" aria-pressed="false">
           <span class="icon-moon">🌙</span><span class="icon-sun">☀️</span>
         </button>
-        <button class="navtoggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+        <button class="navtoggle" id="navToggle" aria-label="Toggle navigation" aria-controls="mainNav" aria-expanded="false">☰</button>
       </div>
     </div>
     <div class="role" id="sidebarRole">Assistant Professor<br>Computer &amp; Information Sciences</div>
@@ -453,11 +458,14 @@
     <nav id="mainNav" aria-label="Primary navigation">
       <a href="#about">About</a>
       <a href="#research">Research</a>
+      <a href="#funding">Research Support</a>
       <a href="#publications">Publications</a>
       <a href="#teaching">Teaching</a>
       <a href="teaching.html">Teaching Portfolio</a>
       <a href="#news">News</a>
       <a href="#service">Service</a>
+      <a href="#implementations">Technical Work</a>
+      <a href="#beyond-lab">Beyond the Lab</a>
       <a href="#contact">Contact</a>
     </nav>
 
@@ -467,7 +475,7 @@
     </div>
   </aside>
 
-  <main class="main" id="main-content">
+  <main class="main" id="main-content" tabindex="-1">
 
     <!-- ABOUT / HERO -->
     <section id="about" class="hero">
@@ -555,6 +563,77 @@
     </section>
 
    <!-- PUBLICATIONS -->
+<section id="research">
+      <h2><span class="idx">002</span> Research</h2>
+      <p style="color:var(--text-dim); max-width:62ch;">My research develops authentication, message-integrity verification, and trust-establishment mechanisms for emerging wireless and cyber-physical systems, with particular attention to resource-constrained and adversarial environments.</p>
+
+      <div class="interest-grid">
+        <div class="interest"><div class="field">Domain: agri-iot</div><p>Underground sensor network security</p></div>
+        <div class="interest"><div class="field">Domain: v2x</div><p>Autonomous &amp; vehicular network credential verification</p></div>
+        <div class="interest"><div class="field">Domain: nano-comm</div><p>Molecular / nano-scale communication security</p></div>
+        <div class="interest"><div class="field">Domain: loc-auth</div><p>Physical-layer &amp; location verification</p></div>
+        <div class="interest"><div class="field">Domain: applied-ml</div><p>Applied machine learning for adversarial environments</p></div>
+        <div class="interest"><div class="field">Domain: cs-ed</div><p>Broadening participation in computing — inclusive curriculum design</p></div>
+      </div>
+
+      <div class="exp-block" style="margin-top:2rem;">
+        <div class="exp-label">Research Methods &amp; Platforms</div>
+        <p style="color:var(--text-dim); font-size:0.92rem;">
+          Wireless testbeds and software-defined radio · signal and channel analysis ·
+          machine learning · embedded prototyping · formal security verification ·
+          Python, MATLAB, C/C++, USRP, GNU Radio, and ProVerif
+        </p>
+      </div>
+
+      <h3 style="margin-top:2.6rem; font-size:0.95rem; color:var(--text-dim); text-transform:uppercase; letter-spacing:0.08em; font-weight:500;">Active Projects</h3>
+      <div class="card-grid">
+        <div class="card">
+          <div class="field">Research theme</div>
+          <h3>Agricultural IoT Security</h3>
+          <p><b style="color:var(--text-dim);">Goal —</b> Establishing trust in underground sensor networks where physical access is difficult.<br><b style="color:var(--text-dim);">Method —</b> Physical-layer channel features combined with lightweight cryptographic primitives, without draining sensor batteries.</p>
+        </div>
+        <div class="card">
+          <div class="field">NCESR-supported work</div>
+          <h3>Autonomous Vehicle Security</h3>
+          <p><b style="color:var(--text-dim);">Goal —</b> Detecting forged or inconsistent messages in connected and autonomous vehicle networks.<br><b style="color:var(--text-dim);">Method —</b> Trajectory and motion-vector information helps determine whether transmitted messages are consistent with observed vehicle behavior.</p>
+        </div>
+        <div class="card">
+  <div class="field">Accepted conference paper</div>
+  <h3>LocaRadio: RF-Fingerprint Location Authentication</h3>
+  <p>
+    <b style="color:var(--text-dim);">Goal —</b>
+    Verifying device location as an authentication factor for wireless networks.
+    <br>
+    <b style="color:var(--text-dim);">Method —</b>
+    RF-fingerprint-based location authentication. Accepted for presentation at
+    IEEE CCNC 2027.
+  </p>
+</div>
+        <div class="card">
+          <div class="field">Ongoing study</div>
+          <h3>Molecular Communication Security</h3>
+          <p><b style="color:var(--text-dim);">Goal —</b> Securing nano-scale communication in biological environments.<br><b style="color:var(--text-dim);">Method —</b> Lightweight protocols preventing bootstrapping attacks between nanodevices where traditional cryptography is too heavy.</p>
+        </div>
+    </section>
+
+    <!-- FUNDING -->
+    <section id="funding">
+      <h2><span class="idx">003</span> Research Support</h2>
+      <div class="exp-block">
+        <div class="exp-entry">
+          <h3>Collaborator, NSF Center for Distributed Confidential Computing (CDCC)</h3>
+          <div class="meta">2026 – Present</div>
+          <p>An NSF-supported multi-institutional research initiative focused on scalable and verifiable confidential computing.</p>
+        </div>
+        <div class="exp-entry">
+          <h3>Collaborator, Google.org Cybersecurity Clinic Grant</h3>
+          <div class="meta">2026 – Present</div>
+          <p>Supporting the development of the Spelman College Cybersecurity Clinic and its work with under-resourced organizations.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- LATEST NEWS -->
 <section id="publications">
   <h2><span class="idx">004</span> Publications</h2>
 
@@ -746,77 +825,105 @@
 </section>
 
     <!-- RESEARCH -->
-    <section id="research">
-      <h2><span class="idx">002</span> Research</h2>
-      <p style="color:var(--text-dim); max-width:62ch;">My research develops authentication, message-integrity verification, and trust-establishment mechanisms for emerging wireless and cyber-physical systems, with particular attention to resource-constrained and adversarial environments.</p>
+    <section id="teaching">
+  <h2><span class="idx">005</span> Teaching &amp; Mentoring</h2>
 
-      <div class="interest-grid">
-        <div class="interest"><div class="field">Domain: agri-iot</div><p>Underground sensor network security</p></div>
-        <div class="interest"><div class="field">Domain: v2x</div><p>Autonomous &amp; vehicular network credential verification</p></div>
-        <div class="interest"><div class="field">Domain: nano-comm</div><p>Molecular / nano-scale communication security</p></div>
-        <div class="interest"><div class="field">Domain: loc-auth</div><p>Physical-layer &amp; location verification</p></div>
-        <div class="interest"><div class="field">Domain: applied-ml</div><p>Applied machine learning for adversarial environments</p></div>
-        <div class="interest"><div class="field">Domain: cs-ed</div><p>Broadening participation in computing — inclusive curriculum design</p></div>
+  <div class="exp-block">
+    <div class="exp-label">Teaching</div>
+
+    <div class="exp-entry">
+      <h3>Assistant Professor (Tenure Track)</h3>
+      <div class="meta">Spelman College · Jan 2026 – Present</div>
+
+      <p>
+        Department of Computer and Information Sciences. Teaching
+        SCIS 216 Computer Organization and Design (lecture),
+        SCIS 216L Computer Organization and Design (lab),
+        SCIS 123 C++ Programming (lecture), and
+        SCIS 123L C++ Programming (lab).
+        In Spring 2027 I add SCIS 121 Introduction to Computer Science I
+        and SCIS 343L, an operating systems and computer architecture laboratory.
+      </p>
+
+      <div class="pub-links" style="margin-top:0.6rem;">
+        <a
+          href="CIS216_Syllabus_Fall_2026.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          SCIS 216 Syllabus
+        </a>
+
+        <a
+          href="CIS123_Syllabus_Fall2026.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          SCIS 123 Syllabus
+        </a>
       </div>
 
-      <div class="exp-block" style="margin-top:2rem;">
-        <div class="exp-label">Research Methods &amp; Platforms</div>
-        <p style="color:var(--text-dim); font-size:0.92rem;">
-          Wireless testbeds and software-defined radio · signal and channel analysis ·
-          machine learning · embedded prototyping · formal security verification ·
-          Python, MATLAB, C/C++, USRP, GNU Radio, and ProVerif
-        </p>
+      <p style="margin-top:0.8rem;">
+        For my teaching portfolio: courses, laboratory projects, and
+        educational leadership, see my
+        <a href="teaching.html">Teaching Portfolio page</a>.
+      </p>
+    </div>
+
+    <div class="exp-entry">
+      <h3>Teaching Assistant — Cryptography &amp; Security (CSCE 477/877)</h3>
+      <div class="meta">University of Nebraska–Lincoln · Fall 2022</div>
+
+      <p>
+        Supported labs on RSA, hash functions, and network security protocols.
+        Assisted students with implementing cryptographic primitives and
+        analyzing network security protocols.
+      </p>
+
+      <div class="pub-links" style="margin-top:0.6rem;">
+        <a
+          href="Sample_Syllabus.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Download Syllabus
+        </a>
+
+        <a
+          href="Course_Schedule.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Course Schedule
+        </a>
+      </div>
+    </div>
+
+    <div class="exp-entry">
+      <h3>Teaching Assistant — Computer Architecture/Software</h3>
+      <div class="meta">
+        D.S. Adegbenro ICT Polytechnic · Jan – May 2018
+      </div>
+    </div>
+  </div>
+<div class="exp-block">
+        <div class="exp-label">Research Mentoring &amp; Affiliations</div>
+        <ul class="plain">
+          <li>Recipient, Google CS Research Mentorship Program (CSRMP)</li>
+          <li>Member, Institute for African American Mentoring in Computing Sciences (iAAMCS)</li>
+          <li><b>Students mentored —</b> Hakim Lado (Ph.D. student) and Arielle Monson (undergraduate student)</li>
+        </ul>
       </div>
 
-      <h3 style="margin-top:2.6rem; font-size:0.95rem; color:var(--text-dim); text-transform:uppercase; letter-spacing:0.08em; font-weight:500;">Active Projects</h3>
-      <div class="card-grid">
-        <div class="card">
-          <div class="field">Research theme</div>
-          <h3>Agricultural IoT Security</h3>
-          <p><b style="color:var(--text-dim);">Goal —</b> Establishing trust in underground sensor networks where physical access is difficult.<br><b style="color:var(--text-dim);">Method —</b> Physical-layer channel features combined with lightweight cryptographic primitives, without draining sensor batteries.</p>
-        </div>
-        <div class="card">
-          <div class="field">NCESR-supported work</div>
-          <h3>Autonomous Vehicle Security</h3>
-          <p><b style="color:var(--text-dim);">Goal —</b> Detecting forged or inconsistent messages in connected and autonomous vehicle networks.<br><b style="color:var(--text-dim);">Method —</b> Trajectory and motion-vector information helps determine whether transmitted messages are consistent with observed vehicle behavior.</p>
-        </div>
-        <div class="card">
-  <div class="field">Accepted conference paper</div>
-  <h3>LocaRadio: RF-Fingerprint Location Authentication</h3>
-  <p>
-    <b style="color:var(--text-dim);">Goal —</b>
-    Verifying device location as an authentication factor for wireless networks.
-    <br>
-    <b style="color:var(--text-dim);">Method —</b>
-    RF-fingerprint-based location authentication. Accepted for presentation at
-    IEEE CCNC 2027.
-  </p>
-</div>
-        <div class="card">
-          <div class="field">Ongoing study</div>
-          <h3>Molecular Communication Security</h3>
-          <p><b style="color:var(--text-dim);">Goal —</b> Securing nano-scale communication in biological environments.<br><b style="color:var(--text-dim);">Method —</b> Lightweight protocols preventing bootstrapping attacks between nanodevices where traditional cryptography is too heavy.</p>
-        </div>
-    </section>
-
-    <!-- FUNDING -->
-    <section id="funding">
-      <h2><span class="idx">003</span> Research Support</h2>
       <div class="exp-block">
-        <div class="exp-entry">
-          <h3>Collaborator, NSF Center for Distributed Confidential Computing (CDCC)</h3>
-          <div class="meta">2026 – Present</div>
-          <p>An NSF-supported multi-institutional research initiative focused on scalable and verifiable confidential computing.</p>
-        </div>
-        <div class="exp-entry">
-          <h3>Collaborator, Google.org Cybersecurity Clinic Grant</h3>
-          <div class="meta">2026 – Present</div>
-          <p>Supporting the development of the Spelman College Cybersecurity Clinic and its work with under-resourced organizations.</p>
-        </div>
+        <div class="exp-label">Professional Development</div>
+        <ul class="plain">
+          <li><b>Fellow, ACS Teaching &amp; Learning Workshop</b> (June 2026) — Rollins College, FL. Selected as faculty nominee representing Spelman College.</li>
+          <li><b>Faculty Onboarding and Mentorship Program</b> (Jan 2026 – Present) — Spelman College, Atlanta, GA.</li>
+        </ul>
       </div>
     </section>
 
-    <!-- LATEST NEWS -->
 <section id="news">
   <h2><span class="idx">006</span> Latest News</h2>
 
@@ -915,107 +1022,6 @@
 </section>
 
     <!-- EXPERIENCE -->
-<section id="teaching">
-  <h2><span class="idx">005</span> Teaching &amp; Mentoring</h2>
-
-  <div class="exp-block">
-    <div class="exp-label">Teaching</div>
-
-    <div class="exp-entry">
-      <h3>Assistant Professor (Tenure Track)</h3>
-      <div class="meta">Spelman College · Jan 2026 – Present</div>
-
-      <p>
-        Department of Computer and Information Sciences. Teaching
-        SCIS 216 Computer Organization and Design (lecture),
-        SCIS 216L Computer Organization and Design (lab),
-        SCIS 123 C++ Programming (lecture), and
-        SCIS 123L C++ Programming (lab).
-        In Spring 2027 I add SCIS 121 Introduction to Computer Science I
-        and SCIS 343L, an operating systems and computer architecture laboratory.
-      </p>
-
-      <div class="pub-links" style="margin-top:0.6rem;">
-        <a
-          href="CIS216_Syllabus_Fall_2026.pdf"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          SCIS 216 Syllabus
-        </a>
-
-        <a
-          href="CIS123_Syllabus_Fall2026.pdf"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          SCIS 123 Syllabus
-        </a>
-      </div>
-
-      <p style="margin-top:0.8rem;">
-        For my teaching portfolio: courses, laboratory projects, and
-        educational leadership, see my
-        <a href="teaching.html">Teaching Portfolio page</a>.
-      </p>
-    </div>
-
-    <div class="exp-entry">
-      <h3>Teaching Assistant — Cryptography &amp; Security (CSCE 477/877)</h3>
-      <div class="meta">University of Nebraska–Lincoln · Fall 2022</div>
-
-      <p>
-        Supported labs on RSA, hash functions, and network security protocols.
-        Assisted students with implementing cryptographic primitives and
-        analyzing network security protocols.
-      </p>
-
-      <div class="pub-links" style="margin-top:0.6rem;">
-        <a
-          href="Sample_Syllabus.pdf"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Download Syllabus
-        </a>
-
-        <a
-          href="Course_Schedule.pdf"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Course Schedule
-        </a>
-      </div>
-    </div>
-
-    <div class="exp-entry">
-      <h3>Teaching Assistant — Computer Architecture/Software</h3>
-      <div class="meta">
-        D.S. Adegbenro ICT Polytechnic · Jan – May 2018
-      </div>
-    </div>
-  </div>
-</section>
-
-      <div class="exp-block">
-        <div class="exp-label">Research Mentoring &amp; Affiliations</div>
-        <ul class="plain">
-          <li>Recipient, Google CS Research Mentorship Program (CSRMP)</li>
-          <li>Member, Institute for African American Mentoring in Computing Sciences (iAAMCS)</li>
-          <li><b>Students mentored —</b> Hakim Lado (Ph.D. student) and Arielle Monson (undergraduate student)</li>
-        </ul>
-      </div>
-
-      <div class="exp-block">
-        <div class="exp-label">Professional Development</div>
-        <ul class="plain">
-          <li><b>Fellow, ACS Teaching &amp; Learning Workshop</b> (June 2026) — Rollins College, FL. Selected as faculty nominee representing Spelman College.</li>
-          <li><b>Faculty Onboarding and Mentorship Program</b> (Jan 2026 – Present) — Spelman College, Atlanta, GA.</li>
-        </ul>
-      </div>
-    </section>
-
     <!-- AWARDS & SERVICE -->
     <section id="service">
       <h2><span class="idx">007</span> Service &amp; Recognition</h2>
@@ -1098,7 +1104,7 @@
 
     <footer id="contact">
       <div class="eyebrow">faculty contact</div>
-      <div>ebukaoguchi@spelman.edu</div>
+      <div><a href="mailto:ebukaoguchi@spelman.edu">ebukaoguchi@spelman.edu</a></div>
       <div class="contact-links">
         <a href="https://www.linkedin.com/in/ebukaoguchi/">LinkedIn</a>
         <a href="https://github.com/ebukaoguchi">GitHub</a>
@@ -1123,17 +1129,6 @@
 </div>
 
 <script>
-  // Present the page in a faculty-focused order while keeping each section directly linkable.
-  const mainContent = document.getElementById('main-content');
-  const researchSection = document.getElementById('research');
-  const supportSection = document.getElementById('funding');
-  const publicationsSection = document.getElementById('publications');
-  const teachingSection = document.getElementById('teaching');
-  const newsSection = document.getElementById('news');
-  mainContent.insertBefore(researchSection, publicationsSection);
-  researchSection.after(supportSection);
-  mainContent.insertBefore(teachingSection, newsSection);
-
   // theme toggle
   const themeBtn = document.getElementById('themeToggle');
   function setTheme(theme){
@@ -1161,14 +1156,34 @@
   // mobile nav toggle
   const toggle = document.getElementById('navToggle');
   const nav = document.getElementById('mainNav');
-  toggle.addEventListener('click', () => {
-    const open = nav.classList.toggle('open');
-    toggle.setAttribute('aria-expanded', open);
-  });
-  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+  function closeNav(restoreFocus=false){
     nav.classList.remove('open');
     toggle.setAttribute('aria-expanded', 'false');
+    if(restoreFocus) toggle.focus();
+  }
+  toggle.addEventListener('click', () => {
+    const open = nav.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', String(open));
+    if(open) nav.querySelector('a').focus();
+  });
+  nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+    const target = link.getAttribute('href');
+    closeNav();
+    if(target.startsWith('#')){
+      const section = document.getElementById(target.slice(1));
+      if(section){
+        section.setAttribute('tabindex','-1');
+        section.focus({preventScroll:true});
+      }
+    }
   }));
+  document.addEventListener('keydown', e => {
+    if(e.key === 'Escape' && nav.classList.contains('open')) closeNav(true);
+  });
+  document.addEventListener('click', e => {
+    if(nav.classList.contains('open') && !nav.contains(e.target) && !toggle.contains(e.target)) closeNav();
+  });
+  window.matchMedia('(min-width:881px)').addEventListener('change', () => closeNav());
 
   // active section highlighting
   const sections = document.querySelectorAll('main section, main footer');
@@ -1177,11 +1192,11 @@
     entries.forEach(entry => {
       if(entry.isIntersecting){
         const sectionId = entry.target.getAttribute('id');
-        const id = (sectionId === 'funding' || sectionId === 'implementations') ? 'research' : sectionId;
+        const id = sectionId;
         navLinks.forEach(l => {
           const isActive = l.getAttribute('href') === '#' + id;
           l.classList.toggle('active', isActive);
-          if(isActive) l.setAttribute('aria-current', 'true'); else l.removeAttribute('aria-current');
+          if(isActive) l.setAttribute('aria-current', 'location'); else l.removeAttribute('aria-current');
         });
       }
     });

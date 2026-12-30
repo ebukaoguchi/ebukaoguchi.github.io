@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2212%22%20fill%3D%22%230d1420%22%2F%3E%3Cpath%20d%3D%22M13%2018h18v5H18v7h11v5H18v7h13v5H13z%22%20fill%3D%22%234fd1c5%22%2F%3E%3Cpath%20d%3D%22M37%2018h14v29H37z%20M42%2023v19h4V23z%22%20fill%3D%22%23e8ecf4%22%20fill-rule%3D%22evenodd%22%2F%3E%3C%2Fsvg%3E">
 <title>Teaching — Ebuka Philip Oguchi, Spelman College</title>
-<link rel="canonical" href="https://ebukaoguchi.github.io/teaching.html">
     <meta property="og:title" content="Teaching — Ebuka Philip Oguchi, Spelman College">
     <meta property="og:description" content="Teaching, educational leadership, and mentoring of Ebuka Philip Oguchi, Assistant Professor of Computer and Information Sciences at Spelman College.">
     <meta property="og:type" content="website">
@@ -13,6 +13,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://ebukaoguchi.github.io/philippo-enhanced.png">
 <meta name="description" content="Teaching, educational leadership, and mentoring of Ebuka Philip Oguchi, Assistant Professor of Computer and Information Sciences at Spelman College.">
+<link rel="canonical" href="https://ebukaoguchi.github.io/teaching.html">
 <style>
   :root{
     --bg:#0b0e13; --panel:#12161f; --panel2:#171c28; --line:#232a3a;
@@ -20,15 +21,19 @@
     --max:1020px;
   }
   *{box-sizing:border-box; margin:0; padding:0;}
-  html{scroll-behavior:smooth;}
+  html{scroll-behavior:smooth; scroll-padding-top:95px;}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;}}
   body{background:var(--bg); color:var(--text); font-family:Georgia,'Times New Roman',serif; line-height:1.65;}
   a{color:var(--accent); text-decoration:none;}
   a:hover{text-decoration:underline;}
+  a:focus-visible, button:focus-visible{outline:2px solid var(--accent2); outline-offset:3px;}
+  .skip-link{position:fixed; top:10px; left:10px; z-index:100; transform:translateY(-160%); background:var(--accent); color:#0b0e13; padding:10px 14px; border-radius:6px; font-weight:bold;}
+  .skip-link:focus{transform:translateY(0);}
   .wrap{max-width:var(--max); margin:0 auto; padding:0 22px;}
 
   /* Header / nav */
   header{border-bottom:1px solid var(--line); position:sticky; top:0; background:rgba(11,14,19,.94); backdrop-filter:blur(6px); z-index:10;}
-  .nav{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; padding:14px 0;}
+  .nav{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; padding:14px 22px;}
   .brand{font-size:1.05rem; letter-spacing:.02em; color:var(--text);}
   .brand small{display:block; font-size:.78rem; color:var(--muted); letter-spacing:.08em; text-transform:uppercase;}
   nav.tabs{display:flex; gap:8px; flex-wrap:wrap;}
@@ -40,7 +45,7 @@
   /* Hero */
   .hero{padding:52px 0 10px; display:grid; grid-template-columns:1fr; gap:28px;}
   .kicker{font-family:Helvetica,Arial,sans-serif; font-size:.78rem; letter-spacing:.22em; text-transform:uppercase; color:var(--accent2); margin-bottom:14px;}
-  h1{font-size:2.3rem; line-height:1.2; font-weight:normal;}
+  h1{font-size:clamp(1.8rem,3.5vw,2.3rem); line-height:1.25; font-weight:normal;}
   h1 em{color:var(--accent); font-style:normal;}
   .hero p.lede{margin-top:16px; font-size:1.08rem; color:#cfd6e4; max-width:56ch;}
   .glance{background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:20px 22px; display:flex; flex-direction:column;}
@@ -50,7 +55,7 @@
   .glance dl{display:grid; grid-template-columns:auto 1fr; gap:7px 14px; font-size:.95rem;}
   @media(min-width:820px){ .glance dl{grid-template-columns:auto 1fr auto 1fr; gap:7px 20px;} }
   .glance dt{color:var(--muted); font-family:Helvetica,Arial,sans-serif; font-size:.82rem; padding-top:2px;}
-  .glance dd{color:var(--text);}
+  .glance dd{color:var(--text); min-width:0; overflow-wrap:anywhere;}
   .portrait{width:100%; max-height:300px; object-fit:cover; object-position:top; border-radius:12px; border:1px solid var(--line); display:block; margin-bottom:16px;}
   @media(min-width:820px){ .portrait{width:190px; height:232px; max-height:none; flex:none; margin-bottom:0;} }
 
@@ -70,6 +75,15 @@
   .pathway button:hover{color:var(--text); border-color:var(--accent);}
   .pathway button.active{background:var(--accent); color:#0b0e13; border-color:var(--accent); font-weight:bold;}
   .pathway .arrow{align-self:center; color:var(--muted);}
+  .pathway button{min-height:44px;}
+  .section-nav{display:flex; flex-wrap:wrap; gap:8px; margin:22px 0 4px;}
+  .section-nav a{display:inline-flex; align-items:center; min-height:40px; padding:6px 12px; border:1px solid var(--line); border-radius:6px; font:0.84rem Helvetica,Arial,sans-serif;}
+  .section-nav a:hover{border-color:var(--accent); text-decoration:none;}
+  .evaluation-grid{display:grid; grid-template-columns:1fr; gap:8px; margin:12px 0;}
+  .evaluation-item{display:grid; grid-template-columns:minmax(0,1fr) auto; gap:12px; align-items:baseline; border-bottom:1px solid var(--line); padding:8px 0;}
+  .evaluation-item dd{margin:0; font-weight:bold; white-space:nowrap; color:var(--accent2);}
+  .stage .evaluation-source{font-size:.9rem; color:var(--muted); margin-top:10px;}
+  @media(max-width:600px){html{scroll-padding-top:145px;} .hero{padding-top:32px; gap:20px;} .pathway .arrow{display:none;} .nav{padding:10px 22px;} .portrait{max-width:190px; aspect-ratio:190/232;} header{position:relative;} html{scroll-padding-top:1rem;}}
   .stage{background:var(--panel); border:1px solid var(--line); border-left:3px solid var(--accent); border-radius:10px; padding:20px 22px; min-height:132px;}
   .stage h3{font-size:1.15rem; font-weight:normal; margin-bottom:6px;}
   .stage h3 span{color:var(--accent); font-family:Helvetica,Arial,sans-serif; font-size:.8rem; letter-spacing:.12em; margin-right:8px;}
@@ -97,27 +111,24 @@
   footer .row{display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px;}
 </style>
 <style>
-/* audit-2026-12-30 staged additions: keyboard focus + reduced motion parity with homepage */
-:focus-visible{outline:3px solid #7a1f2b;outline-offset:2px}
+/* Preserve reduced-motion parity with homepage; one accessible focus/skip-link rule above. */
+:focus-visible{outline:2px solid var(--accent2);outline-offset:3px}
 @media (prefers-reduced-motion: reduce){*{animation-duration:.001s!important;transition-duration:.001s!important;scroll-behavior:auto!important}}
-.skip-link{position:absolute;left:-9999px;top:0;background:#111;color:#fff;padding:.6rem 1rem;z-index:100}
-.skip-link:focus{left:.5rem;top:.5rem}
 </style>
 </head>
 <body>
-<a class="skip-link" href="#teaching">Skip to main content</a>
-
+<a class="skip-link" href="#main-content">Skip to main content</a>
 <header>
   <div class="wrap nav">
     <div class="brand">Ebuka Philip Oguchi<small>Spelman College</small></div>
-    <nav class="tabs">
+    <nav class="tabs" aria-label="Portfolio pages">
       <a href="index.html">Research</a>
-      <a href="teaching.html" class="current">Teaching</a>
+      <a href="teaching.html" class="current" aria-current="page">Teaching</a>
     </nav>
   </div>
 </header>
 
-<div class="wrap">
+<main class="wrap" id="main-content" tabindex="-1">
 
   <!-- HERO -->
   <div class="hero">
@@ -125,6 +136,9 @@
       <div class="kicker">Faculty profile · Computer systems educator</div>
       <h1>I teach how computers work — <em>from source code to silicon to the operating system</em> — and build the labs, curricula, and communities that help students master systems.</h1>
       <p class="lede">I am a tenure-track Assistant Professor of Computer and Information Sciences at Spelman College. My research in wireless and physical-layer security is what keeps my systems teaching current; my classroom is where that research has to earn its keep, one cohort of students at a time.</p>
+      <nav class="section-nav" aria-label="On this page">
+        <a href="#teaching">Courses &amp; pathway</a><a href="#teaching-evaluation">Teaching evaluations</a><a href="#leadership">Teaching projects</a><a href="#sotl">Teaching scholarship</a><a href="#mentoring">Mentoring</a><a href="#research">Research</a><a href="#news">News &amp; service</a>
+      </nav>
     </div>
     <aside class="glance">
       <img class="portrait" src="https://ebukaoguchi.github.io/philippo-enhanced.png" alt="Portrait of Ebuka Philip Oguchi">
@@ -149,16 +163,16 @@
     <div class="sec-head"><span class="sec-num">01</span><h2>Teaching</h2></div>
     <p class="sec-sub">My courses follow one continuous pathway through the machine. Students meet each layer as a thing they can build, measure, and break, not as a diagram to memorise. Select a stage:</p>
 
-    <div class="pathway" id="pathway">
-      <button data-stage="0" class="active">01 Source code</button><span class="arrow">→</span>
-      <button data-stage="1">02 Compiler</button><span class="arrow">→</span>
-      <button data-stage="2">03 ISA</button><span class="arrow">→</span>
-      <button data-stage="3">04 Datapath</button><span class="arrow">→</span>
-      <button data-stage="4">05 Memory hierarchy</button><span class="arrow">→</span>
-      <button data-stage="5">06 Operating system</button><span class="arrow">→</span>
-      <button data-stage="6">07 Security</button>
+    <div class="pathway" id="pathway" role="group" aria-label="Computer systems pathway stages">
+      <button type="button" data-stage="0" class="active" aria-pressed="true" aria-controls="stageBox">01 Source code</button><span class="arrow" aria-hidden="true">→</span>
+      <button type="button" data-stage="1" aria-pressed="false" aria-controls="stageBox">02 Compiler</button><span class="arrow" aria-hidden="true">→</span>
+      <button type="button" data-stage="2" aria-pressed="false" aria-controls="stageBox">03 ISA</button><span class="arrow" aria-hidden="true">→</span>
+      <button type="button" data-stage="3" aria-pressed="false" aria-controls="stageBox">04 Datapath</button><span class="arrow" aria-hidden="true">→</span>
+      <button type="button" data-stage="4" aria-pressed="false" aria-controls="stageBox">05 Memory hierarchy</button><span class="arrow" aria-hidden="true">→</span>
+      <button type="button" data-stage="5" aria-pressed="false" aria-controls="stageBox">06 Operating system</button><span class="arrow" aria-hidden="true">→</span>
+      <button type="button" data-stage="6" aria-pressed="false" aria-controls="stageBox">07 Security</button>
     </div>
-    <div class="stage" id="stageBox">
+    <div class="stage" id="stageBox" aria-live="polite" aria-atomic="true">
       <h3><span id="stageNum">STAGE 01</span><span id="stageTitle" style="color:var(--text); font-family:Georgia,serif; font-size:1.15rem; letter-spacing:0;">Source code</span></h3>
       <p id="stageText">Students begin by writing and reading real programs in C++, building the habit of tracing what code does before asking what the machine does with it.</p>
     </div>
@@ -182,9 +196,17 @@
         <span class="tag">Spring 2027</span>
       </div>
     </div>
-    <div class="stage" style="min-height:0; margin-top:14px;">
+    <div class="stage" id="teaching-evaluation" style="min-height:0; margin-top:14px;">
       <h3><span>EVIDENCE</span><span style="color:var(--text); font-family:Georgia,serif; font-size:1.15rem; letter-spacing:0;">Student evaluations: SCIS 216 Computer Organization &amp; Design, Spring 2026</span></h3>
-      <p>Exams and assignments accurately reflect the course objectives: <strong>5.0 / 5</strong> · I can apply information and skills learned in this course: <strong>4.7 / 5</strong> · Improved understanding of concepts and principles: <strong>4.3 / 5</strong> · Intellectually challenging, encourages critical thinking: <strong>4.3 / 5</strong> · Course materials contribute to understanding: <strong>4.3 / 5</strong>. In a student&rsquo;s words: &ldquo;the homework was very good practice for the exams.&rdquo; Source: official Spelman College course evaluations, Spring 2026.</p>
+      <dl class="evaluation-grid">
+        <div class="evaluation-item"><dt>Exams and assignments accurately reflect the course objectives</dt><dd>5.0 / 5</dd></div>
+        <div class="evaluation-item"><dt>I can apply information and skills learned in this course</dt><dd>4.7 / 5</dd></div>
+        <div class="evaluation-item"><dt>Improved understanding of concepts and principles</dt><dd>4.3 / 5</dd></div>
+        <div class="evaluation-item"><dt>Intellectually challenging, encourages critical thinking</dt><dd>4.3 / 5</dd></div>
+        <div class="evaluation-item"><dt>Course materials contribute to understanding</dt><dd>4.3 / 5</dd></div>
+      </dl>
+      <p>In a student&rsquo;s words: &ldquo;the homework was very good practice for the exams.&rdquo;</p>
+      <p class="evaluation-source">Source: official Spelman College course evaluations, Spring 2026.</p>
     </div>
   </section>
 
@@ -202,13 +224,13 @@
       <div class="card">
         <div class="meta">Project</div>
         <h3>TraceFirst: a prediction-first learning platform for C++</h3>
-        <p>A public platform I am designing and building: students must predict a program's output before it may run, then trace memory step by step, progressing from a pre-syntax robot world to writing and testing their own C++ programs. Seven modes, live and in active development. <a href="https://tracefirstlab.com/" target="_blank" rel="noopener">tracefirstlab.com</a></p>
+        <p>A public platform I am designing and building: students must predict a program's output before it may run, then trace memory step by step, progressing from a pre-syntax robot world to writing and testing their own C++ programs. As of December 2026, the live platform lists 18 modes and 257 Prediction Tracer exercises; development continues. <a href="https://tracefirstlab.com/" target="_blank" rel="noopener">tracefirstlab.com</a></p>
         <span class="tag">Live</span>
       </div>
       <div class="card">
         <div class="meta">Project</div>
         <h3>From Gates to Systems: interactive circuits and systems</h3>
-        <p>A personal project I am building on the side: an interactive site for digital logic and systems, from gates and adders on a virtual breadboard through components and boards to assembly, architecture, and operating-systems simulators, with concepts shown as things to touch, not text to read. In active development, and not deployed in any of my classes. <a href="https://fromgatestosystems.com/" target="_blank" rel="noopener">fromgatestosystems.com</a></p>
+        <p>A personal project I am building on the side: an interactive site for digital logic and systems, from gates and adders on a virtual breadboard through components and boards to assembly, architecture, and operating-systems simulators, with concepts shown as things to touch, not text to read. As of December 2026, the live platform lists 324 activities across six modules. In active development, and not deployed in any of my classes. <a href="https://fromgatestosystems.com/" target="_blank" rel="noopener">fromgatestosystems.com</a></p>
         <span class="tag">In progress</span>
       </div>
       <div class="card">
@@ -252,7 +274,7 @@
     <div class="pub"><strong>LocaRadio: RF Fingerprint-Based Location Authentication for Wireless Networks</strong> — Oguchi et al., <span class="venue">IEEE CCNC</span>, Las Vegas, January 2027.</div>
     <div class="pub"><strong>A Review of Confidentiality, Integrity, and Availability Challenges in Molecular Communications</strong> — <span class="venue">IEEE Transactions on Molecular, Biological, and Multi-Scale Communications</span>, accepted 2026.</div>
     <div class="pub"><strong>VET: Autonomous Vehicular Credential Verification</strong> — Oguchi &amp; Ghose, <span class="venue">EAI SecureComm</span>, 2023. &nbsp;·&nbsp; <strong>STUN: Secret-Free Trust-Establishment for Underground Wireless Networks</strong> — <span class="venue">IEEE INFOCOM Workshops</span>, 2022.</div>
-    <p><a href="index.html">Full publication list and research programme →</a></p>
+    <p><a href="index.html#publications">Full publication list and research programme →</a></p>
   </section>
 
   <!-- 06 NEWS & SERVICE -->
@@ -276,7 +298,7 @@
     </div>
   </footer>
 
-</div>
+</main>
 
 <script>
   var stages = [
@@ -292,8 +314,9 @@
   var num = document.getElementById('stageNum'), title = document.getElementById('stageTitle'), text = document.getElementById('stageText');
   buttons.forEach(function(btn){
     btn.addEventListener('click', function(){
-      buttons.forEach(function(b){ b.classList.remove('active'); });
+      buttons.forEach(function(b){ b.classList.remove('active'); b.setAttribute('aria-pressed','false'); });
       btn.classList.add('active');
+      btn.setAttribute('aria-pressed','true');
       var i = parseInt(btn.getAttribute('data-stage'), 10);
       num.textContent = 'STAGE 0' + (i+1);
       title.textContent = stages[i].t;
